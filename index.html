@@ -1,0 +1,294 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABESphere | Your Academic Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#home">
+<span class="mark">A<span>•</span></span>
+<span><b>ABESphere</b><small>YOUR ACADEMIC SPACE</small></span>
+</a>
+
+<p class="nav-label">WORKSPACE</p>
+<nav>
+<a class="active" href="#home">⌂　Overview</a>
+<a href="#pyq">▤　PYQ Library</a>
+<a href="#doubts">✳　Doubt Hub</a>
+<a href="#videos">▷　Video Solutions</a>
+<a href="#exam">◷　Exam Mode</a>
+<a href="#profile">◎　My Profile</a>
+</nav>
+
+<div class="side-bottom">
+<div class="side-note">
+✦<b>Made for ABES students</b>
+<p>Resources, explanations and exam prep — together.</p>
+</div>
+<button id="sideLogin" class="user-mini">
+<span class="avatar" id="sideAvatar">S</span>
+<span><b id="sideName">Guest student</b><small id="sideBranch">Sign in to personalise</small></span>
+</button>
+</div>
+</aside>
+
+<main>
+<header class="topbar">
+<button id="menuBtn" class="menu">☰</button>
+<div class="crumb">ABESphere　/　<b id="pageName">Overview</b></div>
+<button id="topLogin" class="top-login">
+<span class="avatar tiny" id="topAvatar">S</span>
+<span id="topName">Sign in</span>
+</button>
+</header>
+
+<section id="home" class="hero">
+<div>
+<label>● THE ABES STUDENT HUB</label>
+<h1>Your campus.<br><em>Your resources.</em><br>Your pace.</h1>
+<p>One focused space for academic resources, doubts, video explanations and exam preparation.</p>
+<a class="primary" href="#pyq">Explore resources ↗</a>
+<button id="heroLogin" class="soft">Set up your profile</button>
+<div class="proof">✦　Built around the ABES student experience</div>
+</div>
+
+<div class="hero-art">
+<div class="floating f1">▤　<b>PYQ Library</b><small>Find what you need</small></div>
+<div class="poster">
+<small>ABESPHERE　/　YOUR SPACE</small>
+<h2>Learn<br><em>without</em><br>the clutter.</h2>
+<div class="lines"></div>
+<small>FOCUS ON YOUR GROWTH ✦</small>
+</div>
+<div class="floating f2">✳　<b>Doubt Hub</b><small>Ask. Discuss. Learn.</small></div>
+</div>
+</section>
+
+<section class="quick">
+<a href="#pyq">▤ <b>PYQ Library</b><small>Past papers & material</small></a>
+<a href="#doubts">✳ <b>Doubt Hub</b><small>Learn together</small></a>
+<a href="#videos">▷ <b>Video Solutions</b><small>Step-by-step help</small></a>
+<a href="#exam">◷ <b>Exam Companion</b><small>Plan your prep</small></a>
+</section>
+
+<div class="layout">
+<div class="left">
+
+<section id="pyq" class="panel">
+<div class="heading">
+<div>
+<label>RESOURCE HUB</label>
+<h2>Find your study material</h2>
+<p>Search by subject, topic or resource type.</p>
+</div>
+<span>01</span>
+</div>
+
+<div class="search">
+⌕
+<input id="search" placeholder="Search mathematics, programming, physics...">
+<button id="clear">Clear</button>
+</div>
+
+<div id="filters" class="filters">
+<button class="selected" data-filter="All">All resources</button>
+<button data-filter="Mathematics">Mathematics</button>
+<button data-filter="Programming">Programming</button>
+<button data-filter="Physics">Physics</button>
+<button data-filter="Electrical">Electrical</button>
+</div>
+
+<div id="resources" class="resource-list"></div>
+
+<div class="contribute">
+<span>＋</span>
+<div><b>Have a useful resource?</b><small>Help make the library more useful.</small></div>
+<button id="addResource">Add resource</button>
+</div>
+</section>
+
+<section id="doubts" class="panel">
+<div class="heading">
+<div>
+<label>COMMUNITY LEARNING</label>
+<h2>Doubt Hub</h2>
+<p>Ask a question or explore student discussions.</p>
+</div>
+<span>02</span>
+</div>
+
+<form id="doubtForm">
+<div class="form-intro">
+<span class="avatar">?</span>
+<div><b>Have a question?</b><small>Share it with the student community.</small></div>
+</div>
+
+<div class="form-row">
+<select id="subject" required>
+<option value="">Choose subject</option>
+<option>Mathematics</option>
+<option>Programming</option>
+<option>Physics</option>
+<option>Electrical</option>
+<option>Other</option>
+</select>
+<input id="doubtTitle" placeholder="Give your doubt a short title" required maxlength="90">
+</div>
+
+<textarea id="doubtBody" placeholder="Explain what you're stuck on..." required maxlength="700"></textarea>
+
+<div class="form-foot">
+<small>Posts are saved on this device in this demo.</small>
+<button class="primary" type="submit">Post doubt ↗</button>
+</div>
+</form>
+
+<div class="feed-head">
+<b>Recent discussions</b>
+<small id="doubtCount">0 posts</small>
+</div>
+<div id="doubtFeed"></div>
+</section>
+
+</div>
+
+<div class="right">
+
+<section id="exam" class="exam">
+<label>STAY ON TRACK</label>
+<h2>Next exam,<br>less last-minute stress.</h2>
+<p>Keep your upcoming assessment in sight and make a plan.</p>
+
+<div class="count">
+<small id="countLabel">EXAM COUNTDOWN</small>
+<div>
+<b id="days">--</b><i>:</i>
+<b id="hours">--</b><i>:</i>
+<b id="mins">--</b>
+</div>
+<small id="dateText">Set your exam date below</small>
+</div>
+
+<label for="examName">EXAM NAME</label>
+<input id="examName" value="MT-2">
+
+<label for="examDate">EXAM DATE & TIME</label>
+<input id="examDate" type="datetime-local">
+
+<button id="saveExam" class="light">Save countdown</button>
+</section>
+
+<section class="panel">
+<div class="heading">
+<div>
+<label>EXAM MODE</label>
+<h2>Today's focus</h2>
+<p>Keep your revision moving.</p>
+</div>
+<span>✦</span>
+</div>
+
+<form id="taskForm" class="task-add">
+<input id="taskInput" placeholder="Add a study task...">
+<button>+</button>
+</form>
+
+<div id="tasks"></div>
+
+<div class="progress">
+<span>Progress</span>
+<b id="progressText">0%</b>
+<div><i id="progressBar"></i></div>
+</div>
+</section>
+
+<section id="videos" class="panel">
+<label>WATCH • LEARN • REVISE</label>
+<h2>Video solutions</h2>
+<p>Revisit difficult topics through clear explanations.</p>
+
+<div class="video-placeholder">
+▷
+<div>
+<b>Your learning playlist</b>
+<small>Add trusted video links as they become available.</small>
+</div>
+</div>
+
+<button id="addVideo" class="link-button">＋ Add a video link</button>
+<div id="videoList"></div>
+</section>
+
+</div>
+</div>
+
+<section id="profile" class="panel profile">
+<div class="heading">
+<div>
+<label>YOUR ACCOUNT</label>
+<h2>Student profile</h2>
+<p>Set up a local profile to personalise your workspace.</p>
+</div>
+<span>03</span>
+</div>
+
+<div class="profile-row">
+<span class="avatar big" id="profileAvatar">S</span>
+<div>
+<b id="profileName">Guest student</b>
+<small id="profileBranch">No programme selected</small>
+</div>
+<button id="editProfile" class="primary">Set up / Edit profile</button>
+</div>
+
+<p class="disclaimer">Demo note: this profile is stored only in this browser. It is not college-verified authentication.</p>
+</section>
+
+<footer>
+<b>ABESphere<span>•</span></b>
+<small>A student-focused academic platform</small>
+<a href="#home">Back to top ↑</a>
+</footer>
+</main>
+
+<div id="modal" class="backdrop" hidden>
+<section class="modal">
+<button id="closeModal" class="close">×</button>
+<label>WELCOME TO ABESPHERE</label>
+<h2>Set up your student profile</h2>
+<p>This helps personalise your dashboard. You can edit it later.</p>
+
+<form id="profileForm">
+<label for="studentName">Your name</label>
+<input id="studentName" required minlength="2" placeholder="Enter your name">
+
+<label for="studentId">Student ID / college email</label>
+<input id="studentId" required minlength="4" placeholder="Enter your student ID">
+
+<label for="loginProgram">Programme and branch</label>
+<select id="loginProgram" required>
+<option value="">Select your programme and branch</option>
+</select>
+
+<div class="modal-actions">
+<button id="cancelModal" class="soft" type="button">Cancel</button>
+<button class="primary">Save profile</button>
+</div>
+
+<small class="disclaimer">Local demo profile — not official ABES authentication.</small>
+</form>
+</section>
+</div>
+
+<div id="toasts"></div>
+
+</body>
+</html>
